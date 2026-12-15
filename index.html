@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>under://hub.root — Мир интернета Undertale (AU)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-node="under://hub.root">
+  <div class="wrap">
+    <div class="win">
+      <div class="addr">АДРЕС: under://hub.root | КАНАЛ: ЛОКАЛЬНЫЙ ТЕРМИНАЛ</div>
+      <h1>* Мир интернета Undertale</h1>
+      <p id="memory-line" class="note"></p>
+
+      <div class="hero-stage">
+        <div id="hero-sprite" class="sprite" title="images/hero.png">
+          <img src="images/hero.png" alt="Путник" onerror="this.remove(); this.parentNode.textContent='^_^';">
+        </div>
+        <div>
+          <p>* Скрытый терминал работает автономно и не видит сохранения игры.</p>
+          <button id="return-btn" type="button">return to undertale</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="win">
+      <h2>* Узлы внутренней сети</h2>
+      <ul>
+        <li><a href="temmie-shop.html">under://tem.shop</a> — интернет-магазин Темми (новинка, доставка по адресу)</li>
+        <li><a href="about.html">under://hub.root/README.TXT</a> — справка и дисклеймер фанатской AU</li>
+      </ul>
+    </div>
+
+    <footer>
+      README.TXT: Неофициальная фанатская AU (автор: Дима). Скрытого терминала нет в оригинальной Undertale; сайт не читает файлы и сохранения игры. <a href="about.html">Подробнее</a>
+    </footer>
+  </div>
+
+  <div id="disconnect-screen" class="disconnect">
+    <div>
+      <p>* СВЯЗЬ С ТЕРМИНАЛОМ ПРЕРВАНА.</p>
+      <p class="muted">* Браузер не дал закрыть вкладку, открытую вручную. Закрой её сам или вернись в терминал.</p>
+      <button type="button" onclick="location.reload()">* Подключиться снова</button>
+    </div>
+  </div>
+
+  <script src="net.js"></script>
+</body>
+</html>
