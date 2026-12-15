@@ -2,48 +2,80 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>under://hub.root — Мир интернета Undertale (AU)</title>
+  <title>UnderNet — under://hub.root</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-node="under://hub.root">
-  <div class="wrap">
-    <div class="win">
-      <div class="addr">АДРЕС: under://hub.root | КАНАЛ: ЛОКАЛЬНЫЙ ТЕРМИНАЛ</div>
-      <h1>* Мир интернета Undertale</h1>
-      <p id="memory-line" class="note"></p>
+  <div class="topbar">
+    <div class="topbar-links">
+      <a href="index.html" class="active">Поиск</a>
+      <a href="temmie-shop.html">Темми-Шоп</a>
+      <a href="about.html">README.TXT</a>
+    </div>
+    <span>under://hub.root</span>
+  </div>
 
-      <div class="hero-stage">
-        <div id="hero-sprite" class="sprite" title="images/hero.png">
-          <img src="images/hero.png" alt="Путник" onerror="this.remove(); this.parentNode.textContent='^_^';">
-        </div>
-        <div>
-          <p>* Скрытый терминал работает автономно и не видит сохранения игры.</p>
-          <button id="return-btn" type="button">return to undertale</button>
+  <div class="main">
+    <h1 class="logo">
+      <span class="c-b">U</span><span class="c-r">n</span><span class="c-y">d</span><span class="c-b">e</span><span class="c-g">r</span><span class="c-r">N</span><span class="c-y">e</span><span class="c-g">t</span><span class="sub">AU</span>
+    </h1>
+
+    <form id="search-form">
+      <div class="search-row">
+        <input id="q" class="search-input" type="text" autocomplete="off">
+        <div class="side-links">
+          <a href="temmie-shop.html">under://tem.shop</a><br>
+          <a href="about.html">README.TXT</a>
         </div>
       </div>
-    </div>
 
-    <div class="win">
-      <h2>* Узлы внутренней сети</h2>
-      <ul>
-        <li><a href="temmie-shop.html">under://tem.shop</a> — интернет-магазин Темми (новинка, доставка по адресу)</li>
-        <li><a href="about.html">under://hub.root/README.TXT</a> — справка и дисклеймер фанатской AU</li>
-      </ul>
-    </div>
+      <div class="buttons">
+        <button class="gbtn" type="submit">Поиск в UnderNet</button>
+        <button id="return-btn" class="gbtn" type="button">return to undertale</button>
+      </div>
+    </form>
 
-    <footer>
-      README.TXT: Неофициальная фанатская AU (автор: Дима). Скрытого терминала нет в оригинальной Undertale; сайт не читает файлы и сохранения игры. <a href="about.html">Подробнее</a>
-    </footer>
+    <div id="hero-sprite" class="hero-mini">^_^</div>
+    <p id="memory-line" class="memory"></p>
+    <div id="search-results" class="results" style="display: none;"></div>
   </div>
+
+  <footer>
+    <div>
+      <a href="temmie-shop.html">Магазин Темми</a>
+      <a href="about.html">О проекте (README.TXT)</a>
+    </div>
+    <p>Неофициальная фанатская AU (автор: Дима). Терминала нет в оригинальной Undertale; сохранения игры не читаются.</p>
+  </footer>
 
   <div id="disconnect-screen" class="disconnect">
     <div>
       <p>* СВЯЗЬ С ТЕРМИНАЛОМ ПРЕРВАНА.</p>
-      <p class="muted">* Браузер не дал закрыть вкладку, открытую вручную. Закрой её сам или вернись в терминал.</p>
-      <button type="button" onclick="location.reload()">* Подключиться снова</button>
+      <p>* Браузер не дал закрыть вкладку, открытую вручную.</p>
+      <button class="gbtn" type="button" onclick="location.reload()">Подключиться снова</button>
     </div>
   </div>
 
   <script src="net.js"></script>
+  <script>
+    const nodes = [
+      { title: "under://tem.shop — Интернет-магазин Темми", url: "temmie-shop.html", keys: "темми магазин доставка хлопья shop" },
+      { title: "under://hub.root/README.TXT — Справка и дисклеймер", url: "about.html", keys: "readme справка о проекте дима au терминал" }
+    ];
+
+    document.getElementById("search-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const box = document.getElementById("search-results");
+      const found = nodes.filter(function (n) {
+        return !q || n.title.toLowerCase().includes(q) || n.keys.includes(q);
+      });
+
+      box.style.display = "block";
+      box.innerHTML = found.length
+        ? found.map(function (n) { return '<p><a href="' + n.url + '">' + n.title + '</a></p>'; }).join("")
+        : "<p>Ничего не найдено. Попробуй: темми, магазин, readme.</p>";
+    });
+  </script>
 </body>
 </html>
