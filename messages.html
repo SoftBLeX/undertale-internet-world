@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Сообщения — under://mail.box</title>
+  <link rel="stylesheet" href="style.css?v=8">
+  <style>
+    .mail-wrap {
+      max-width: 680px;
+      margin: 28px auto 30px;
+      padding: 0 16px;
+    }
+    .mail-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      font-weight: normal;
+      margin: 0 0 8px;
+      text-align: center;
+      color: #4aa3df;
+    }
+    .char-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0;
+    }
+    .gbtn.selected {
+      border-color: #4d90fe;
+      color: #1122cc;
+      background: #eef3ff;
+    }
+    .chat-box {
+      border: 1px solid #d9d9d9;
+      background: #fafafa;
+      padding: 12px;
+      min-height: 220px;
+      max-height: 340px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .msg {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border: 1px solid #e5e5e5;
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .msg.me {
+      background: #eef3ff;
+      border-color: #cddbff;
+    }
+    .msg-head {
+      font-weight: bold;
+      margin-bottom: 3px;
+      font-size: 12px;
+      color: #444;
+    }
+    .read-mark {
+      color: #009925;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+    .send-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .send-row .search-input {
+      flex: 1;
+      width: auto;
+    }
+  </style>
+</head>
+<body data-node="under://mail.box">
+  <div class="topbar">
+    <div class="topbar-links">
+      <a href="index.html">Поиск</a>
+      <a href="temmie-shop.html">Темми-Шоп</a>
+      <a href="messages.html" class="active">Сообщения</a>
+      <a href="about.html">README.TXT</a>
+    </div>
+    <span>under://mail.box</span>
+  </div>
+
+  <div class="mail-wrap">
+    <h1 class="mail-title">Сообщения UnderNet</h1>
+    <p id="memory-line" class="memory" style="text-align: center; margin-top: 0;"></p>
+
+    <div class="char-tabs">
+      <button class="gbtn selected" type="button" data-char="papyrus">CoolSkeleton95 (Папирус)</button>
+      <button class="gbtn" type="button" data-char="alphys">ALPHYS (Альфис)</button>
+      <button class="gbtn" type="button" data-char="undyne">StrongFish91 (Андайн)</button>
+      <button class="gbtn" type="button" data-char="napstablook">NAPSTABLOOK22 (Напстаблук)</button>
+    </div>
+
+    <div id="chat-box" class="chat-box"></div>
+
+    <form id="mail-form">
+      <div class="send-row">
+        <input id="mail-input" class="search-input" type="text" autocomplete="off" placeholder="Напиши сообщение персонажу...">
+        <button id="send-btn" class="gbtn" type="submit">Отправить</button>
+        <button id="clear-btn" class="gbtn" type="button">Очистить чат</button>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <div>
+      <a href="index.html">На главную UnderNet</a>
+      <a href="temmie-shop.html">Магазин Темми</a>
+      <a href="about.html">О проекте (README.TXT)</a>
+    </div>
+    <p>Неофициальная фанатская AU (автор: SoftBLeX). Ответы генерирует локальный скрипт в браузере (не внешний ИИ); сохранения игры не читаются.</p>
+  </footer>
+
+  <script src="net.js?v=8"></script>
+  <script>
+    const STORE_KEY = "under_au_messages_v1";
+
+    const characters = {
+      papyrus: {
+        nick: "CoolSkeleton95",
+        greeting: "НЬЕ-ХЕ-ХЕ! ТЫ НАПИСАЛ ВЕЛИКОМУ ПАПИРУСУ! ОТКУДА ТЫ ПИШЕШЬ?",
+        memoryReply: "СТРАННО! Я ТОЖЕ НЕ ПОМНЮ НИКАКОГО КОМПЬЮТЕРА! НАВЕРНОЕ, ЭТО МОЯ СЛИШКОМ КРУТАЯ ГОЛОВОЛОМКА!",
+        foodReply: "СПАГЕТТИ?! Я УЖЕ НАДЕЛ ПОВАРСКУЮ ШАПКУ! ХОЧЕШЬ ДОСТАВКУ ЧЕРЕЗ ТЕММИ?",
+        helloReply: "ПРИВЕТСТВУЮ, ЧЕЛОВЕК! ТВОЁ СООБЩЕНИЕ ПРОЧИТАНО МОМЕНТАЛЬНО!",
+        fallback: [
+          "НЬЕ-ХЕ-ХЕ! «{q}» — ЗВУЧИТ КАК ОТЛИЧНЫЙ ПЛАН ДЛЯ НОВОЙ ЛОВУШКИ!",
+          "Я ПРОЧИТАЛ «{q}» ДВАЖДЫ! САНС СКАЗАЛ, ЧТО ЭТО ОЧЕНЬ ГЛУБОКО!"
+        ]
+      },
+      alphys: {
+        nick: "ALPHYS",
+        greeting: "* о-ой, входящее сообщение! я как раз проверяла старые логи сети...",
+        memoryReply: "* п-подожди... ты написал про «{q}»? странно, у меня в логах стирается комната, откуда пришёл сигнал!",
+        foodReply: "* если будешь заказывать хлопья тем, бери те, что по 1М, я так всегда экономлю!",
+        helloReply: "* п-привет! да, я всё вижу, статус «прочитано» работает!",
+        fallback: [
+          "* хм, «{q}»... похоже на сюжет из одного старого аниме, которое я пересматривала!",
+          "* я сохранила «{q}» в черновики! правда, сеть тут конца девяностых, так что всё медленно..."
+        ]
+      },
+      undyne: {
+        nick: "StrongFish91",
+        greeting: "ЭЙ! КТО СТУЧИТСЯ В МОЙ ЯЩИК?! ПИШИ КОРОТКО И ПО ДЕЛУ!",
+        memoryReply: "КАКОЙ ЕЩЁ «{q}»?! ЕСЛИ ТЫ ЗАБЫЛ ДОРОГУ, ПРОСТО БЕГИ ВПЕРЁД, НГАААХ!",
+        foodReply: "ГОТОВКА?! СЕЙЧАС МЫ РАЗМЕШАЕМ СПАГЕТТИ КОПЬЁМ!",
+        helloReply: "ЗДАРОВА! СООБЩЕНИЕ ДОШЛО, Я НА СВЯЗИ!",
+        fallback: [
+          "НГАААХ! «{q}» — ВОТ ЭТО НАСТРОЙ! МНЕ НРАВИТСЯ!",
+          "ПРОЧИТАЛА «{q}»! ЗВУЧИТ КАК ВЫЗОВ НА ТРЕНИРОВКУ!"
+        ]
+      },
+      napstablook: {
+        nick: "NAPSTABLOOK22",
+        greeting: "о... привет... я не думал, что сюда кто-то пишет...",
+        memoryReply: "я тоже иногда забываю, где оставил наушники... про «{q}» звучит знакомо... извини...",
+        foodReply: "у меня дома только призрачный сэндвич... но у темми вроде есть хлопья...",
+        helloReply: "привет... я прочитал сразу, просто печатаю медленно...",
+        fallback: [
+          "«{q}»... звучит как хорошее название для грустного трека... можно я запишу?..",
+          "о... спасибо, что написал «{q}»... мне стало чуть спокойнее..."
+        ]
+      }
+    };
+
+    let activeChar = "papyrus";
+    let replyStep = 0;
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveHistory(data) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+
+    function buildReply(charKey, raw) {
+      const c = characters[charKey];
+      const low = raw.toLowerCase();
+
+      if (low.includes("компьютер") || low.includes("терминал")) {
+        return c.memoryReply.replace("{q}", raw);
+      }
+      if (low.includes("спагетти") || low.includes("хлопья") || low.includes("темми") || low.includes("еда")) {
+        return c.foodReply;
+      }
+      if (low.includes("привет") || low.includes("здравствуй") || low.includes("хай") || low.includes("ку")) {
+        return c.helloReply;
+      }
+
+      const template = c.fallback[replyStep % c.fallback.length];
+      replyStep++;
+      return template.replace("{q}", raw);
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chat-box");
+      const history = loadHistory();
+      const list = history[activeChar] || [];
+      const c = characters[activeChar];
+
+      box.innerHTML = "";
+
+      const intro = document.createElement("div");
+      intro.className = "msg";
+      const introHead = document.createElement("div");
+      introHead.className = "msg-head";
+      introHead.textContent = "@" + c.nick;
+      const introBody = document.createElement("div");
+      introBody.textContent = c.greeting;
+      intro.append(introHead, introBody);
+      box.appendChild(intro);
+
+      list.forEach(function (item) {
+        const div = document.createElement("div");
+        div.className = item.from === "me" ? "msg me" : "msg";
+
+        const head = document.createElement("div");
+        head.className = "msg-head";
+        head.textContent = item.from === "me" ? "Ты (терминал)" : "@" + c.nick;
+
+        if (item.from === "me" && item.read) {
+          const mark = document.createElement("span");
+          mark.className = "read-mark";
+          mark.textContent = "[прочитано]";
+          head.appendChild(mark);
+        }
+
+        const body = document.createElement("div");
+        body.textContent = item.text;
+
+        div.append(head, body);
+        box.appendChild(div);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.querySelectorAll(".char-tabs button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".char-tabs button").forEach(function (b) {
+          b.classList.remove("selected");
+        });
+        btn.classList.add("selected");
+        activeChar = btn.dataset.char;
+        renderChat();
+      });
+    });
+
+    function handleSend(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("mail-input");
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const targetChar = activeChar;
+      const history = loadHistory();
+      if (!history[targetChar]) history[targetChar] = [];
+
+      const myMsg = { from: "me", text: raw, read: false };
+      history[targetChar].push(myMsg);
+      saveHistory(history);
+      input.value = "";
+      renderChat();
+
+      setTimeout(function () {
+        const updated = loadHistory();
+        const items = updated[targetChar] || [];
+        if (items.length) {
+          items[items.length - 1].read = true;
+        }
+        items.push({ from: "bot", text: buildReply(targetChar, raw) });
+        updated[targetChar] = items;
+        saveHistory(updated);
+        renderChat();
+      }, 650);
+    }
+
+    document.getElementById("mail-form").addEventListener("submit", handleSend);
+    document.getElementById("clear-btn").addEventListener("click", function () {
+      const history = loadHistory();
+      delete history[activeChar];
+      saveHistory(history);
+      renderChat();
+    });
+
+    renderChat();
+  </script>
+</body>
+</html>
