@@ -2,12 +2,24 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>TemmieShop Delivery — under://tem.shop</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <title>Магазин Темми — under://tem.shop</title>
+  <link rel="stylesheet" href="style.css?v=5">
   <style>
+    .top-reply {
+      max-width: 680px;
+      margin: 14px auto 0;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #222;
+      background: #f5f5f5;
+      border: 1px solid #dcdcdc;
+      min-height: 36px;
+      display: none;
+    }
     .shop-wrap {
       max-width: 680px;
-      margin: 42px auto 30px;
+      margin: 28px auto 30px;
       padding: 0 16px;
       text-align: center;
     }
@@ -32,6 +44,10 @@
       font-size: 40px;
       font-weight: normal;
       margin: 0 0 14px;
+      color: #4aa3df;
+    }
+    .yellow-o {
+      color: #f5e050;
     }
     .catalog-box {
       margin: 18px auto 0;
@@ -64,11 +80,13 @@
     <span>under://tem.shop</span>
   </div>
 
+  <div id="shop-reply" class="top-reply"></div>
+
   <div class="shop-wrap">
     <img class="courier-logo" src="images/TemmieDelivery.png" alt="Темми-курьер в оранжевой кепке">
 
     <h1 class="shop-title">
-      <span class="c-b">T</span><span class="c-r">e</span><span class="c-y">m</span><span class="c-b">m</span><span class="c-g">i</span><span class="c-r">e</span><span class="c-y">S</span><span class="c-g">h</span><span class="c-b">o</span><span class="c-r">p</span><span class="sub">Delivery</span>
+      магазин темми <span class="sub">Delivery (<span class="yellow-o">о</span>)</span>
     </h1>
 
     <form id="addr-form">
@@ -82,16 +100,17 @@
       </div>
     </form>
 
-    <p id="shop-reply" class="memory"></p>
     <p id="memory-line" class="memory"></p>
 
     <img id="room-img" class="room-banner" src="images/TemShop.png" alt="Лавка Темми">
 
     <div id="catalog" class="catalog-box">
-      <div class="catalog-row"><span>Хлопья Темми (обычные)</span><span class="price">3 G</span></div>
-      <div class="catalog-row"><span>Хлопья Темми (дорогие)</span><span class="price">20 G</span></div>
-      <div class="catalog-row"><span>Хлопья Темми (распродажа)</span><span class="price">1 G</span></div>
-      <div class="catalog-row"><span>Фонд колледжа Темми</span><span class="price">1000 G</span></div>
+      <div class="catalog-row"><span>• хлопья тем</span><span class="price">3М</span></div>
+      <div class="catalog-row"><span>• хлопья тем (РАСПРОДАЖА)</span><span class="price">1М</span></div>
+      <div class="catalog-row"><span>• хлопья тем (дарагое)</span><span class="price">20М</span></div>
+      <div class="catalog-row"><span>• хлопья тем (премием)</span><span class="price">1000М</span></div>
+      <div class="catalog-row"><span>• оплатить тем на коллеж</span><span class="price">1000М</span></div>
+      <div class="catalog-row"><span>• БРОНЯ теми!!!</span><span class="price">750–9999М</span></div>
     </div>
   </div>
 
@@ -103,16 +122,21 @@
     <p>Неофициальная фанатская AU (автор: SoftBLeX). Терминала нет в оригинальной Undertale; сохранения игры не читаются.</p>
   </footer>
 
-  <script src="net.js?v=4"></script>
+  <script src="net.js?v=5"></script>
   <script>
     const input = document.getElementById("addr-input");
     const reply = document.getElementById("shop-reply");
     const catalog = document.getElementById("catalog");
     const roomImg = document.getElementById("room-img");
 
+    function showReply(text) {
+      reply.textContent = text;
+      reply.style.display = "block";
+    }
+
     document.getElementById("browse-btn").addEventListener("click", function () {
       catalog.style.display = "block";
-      reply.textContent = "* окЭй!! лИсТаЙ бЕз дОсТаВкИ, цЕнЫ в G!!";
+      showReply("* окЭй!! лИсТаЙ бЕз дОсТаВкИ, цЕнЫ в М!!");
     });
 
     document.getElementById("room-btn").addEventListener("click", function () {
@@ -120,23 +144,43 @@
       roomImg.style.display = hidden ? "block" : "none";
     });
 
+    const generalReplies = [
+      "* эЭэ «{q}» эТо сЛиШкОм оБщО!! нАзОвИ дОм илИ чТо рЯдОм сТоИт!!",
+      "* тЕм кРуТиТ кАрТу и нЕ мОжЕт нАйТи «{q}»!! дАвАй дВа сЛоВа хОтЯ бЫ!!",
+      "* оЙ, в «{q}» сЛиШкОм мНоГо дВеРеЙ!! уТоЧнИ оРиЕнТиР рЯдОм!!"
+    ];
+
+    const secretRules = [
+      { keys: ["компьютер", "терминал"], text: "* оЙ!! сЛоВо «{q}»?! тЕм уШи зАтЫкАеТ, тАк нЕлЬзЯ!! нО кАтАлОг оТкРоЮ!!" },
+      { keys: ["коллеж", "колледж", "учёба", "учеба"], text: "* уРА!! тЕм пОйДёТ в кОлЛеЖ и вЫуЧиТ вСе уЛиЦы!! сМоТрИ кАтАлОг!!" },
+      { keys: ["броня", "хлопья"], text: "* оОо!! тЫ уЖе зНаЕшЬ пРо вКуСнЯшКи и БРОНЮ теми!!! вОт сПиСоК!!" },
+      { keys: ["боб", "bob"], text: "* прив. я боб. адрес записал, но каталог всё равно покажу." }
+    ];
+
+    let generalIndex = 0;
+
     document.getElementById("addr-form").addEventListener("submit", function (e) {
       e.preventDefault();
       const raw = input.value.trim();
       const low = raw.toLowerCase();
 
+      for (let i = 0; i < secretRules.length; i++) {
+        const rule = secretRules[i];
+        if (rule.keys.some(function (k) { return low.includes(k); })) {
+          showReply(rule.text.replace("{q}", raw));
+          catalog.style.display = "block";
+          return;
+        }
+      }
+
       if (!raw || low === "подземелье" || low === "в подземелье" || raw.split(/\s+/).length < 2) {
-        reply.textContent = "* эЭэ «" + (raw || "пусто") + "» эТо сЛиШкОм оБщО!! нАзОвИ дОм илИ орИЕнТиР рЯдОм!!";
+        const template = generalReplies[generalIndex % generalReplies.length];
+        generalIndex++;
+        showReply(template.replace("{q}", raw || "пусто"));
         return;
       }
 
-      if (low.includes("компьютер") || low.includes("терминал")) {
-        reply.textContent = "* оЙ!! сЛоВо «" + raw + "»?! тЕм уШи зАтЫкАеТ, тАк нЕлЬзЯ!! нО кАтАлОг оТкРоЮ!!";
-        catalog.style.display = "block";
-        return;
-      }
-
-      reply.textContent = "* зАпИсАлИ орИЕнТиР: «" + raw + "»! вЫбИрАй тОвАрЫ в G:";
+      showReply("* зАпИсАлИ орИЕнТиР: «" + raw + "»! тЕм уЖе нАдЕлА кЕпКу, вЫбИрАй тОвАрЫ в М:");
       catalog.style.display = "block";
     });
   </script>
