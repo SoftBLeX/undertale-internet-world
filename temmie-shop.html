@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Магазин Темми — under://tem.shop</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <style>
     .top-reply {
       max-width: 680px;
@@ -29,15 +29,6 @@
       image-rendering: pixelated;
       display: block;
       margin: 0 auto 6px;
-    }
-    .room-banner {
-      width: 100%;
-      max-width: 520px;
-      height: auto;
-      border: 1px solid #d9d9d9;
-      image-rendering: pixelated;
-      margin: 14px auto 0;
-      display: none;
     }
     .shop-title {
       font-family: Georgia, "Times New Roman", serif;
@@ -94,15 +85,12 @@
         <input id="addr-input" class="search-input" type="text" autocomplete="off" placeholder="Дом или ориентир рядом (одного «Подземелья» мало)">
       </div>
       <div class="buttons">
-        <button class="gbtn" type="submit">Проверить адрес доставки</button>
+        <button id="check-btn" class="gbtn" type="submit">Проверить адрес доставки</button>
         <button id="browse-btn" class="gbtn" type="button">Просто полистать каталог</button>
-        <button id="room-btn" class="gbtn" type="button">Заглянуть в лавку</button>
       </div>
     </form>
 
     <p id="memory-line" class="memory"></p>
-
-    <img id="room-img" class="room-banner" src="images/TemShop.png" alt="Лавка Темми">
 
     <div id="catalog" class="catalog-box">
       <div class="catalog-row"><span>• хлопья тем</span><span class="price">3М</span></div>
@@ -122,12 +110,11 @@
     <p>Неофициальная фанатская AU (автор: SoftBLeX). Терминала нет в оригинальной Undertale; сохранения игры не читаются.</p>
   </footer>
 
-  <script src="net.js?v=5"></script>
+  <script src="net.js?v=7"></script>
   <script>
     const input = document.getElementById("addr-input");
     const reply = document.getElementById("shop-reply");
     const catalog = document.getElementById("catalog");
-    const roomImg = document.getElementById("room-img");
 
     function showReply(text) {
       reply.textContent = text;
@@ -139,11 +126,6 @@
       showReply("* окЭй!! лИсТаЙ бЕз дОсТаВкИ, цЕнЫ в М!!");
     });
 
-    document.getElementById("room-btn").addEventListener("click", function () {
-      const hidden = roomImg.style.display !== "block";
-      roomImg.style.display = hidden ? "block" : "none";
-    });
-
     const generalReplies = [
       "* эЭэ «{q}» эТо сЛиШкОм оБщО!! нАзОвИ дОм илИ чТо рЯдОм сТоИт!!",
       "* тЕм кРуТиТ кАрТу и нЕ мОжЕт нАйТи «{q}»!! дАвАй дВа сЛоВа хОтЯ бЫ!!",
@@ -151,29 +133,52 @@
     ];
 
     const secretRules = [
-      { keys: ["компьютер", "терминал"], text: "* оЙ!! сЛоВо «{q}»?! тЕм уШи зАтЫкАеТ, тАк нЕлЬзЯ!! нО кАтАлОг оТкРоЮ!!" },
-      { keys: ["коллеж", "колледж", "учёба", "учеба"], text: "* уРА!! тЕм пОйДёТ в кОлЛеЖ и вЫуЧиТ вСе уЛиЦы!! сМоТрИ кАтАлОг!!" },
-      { keys: ["броня", "хлопья"], text: "* оОо!! тЫ уЖе зНаЕшЬ пРо вКуСнЯшКи и БРОНЮ теми!!! вОт сПиСоК!!" },
-      { keys: ["боб", "bob"], text: "* прив. я боб. адрес записал, но каталог всё равно покажу." }
+      {
+        keys: ["компьютер", "КОМПЬЮТЕР", "терминал", "ТЕРМИНАЛ"],
+        text: "* оЙ!! сЛоВо «{q}»?! тЕм уШи зАтЫкАеТ, тАк нЕлЬзЯ!! нО кАтАлОг оТкРоЮ!!"
+      },
+      {
+        keys: ["коллеж", "КОЛЛЕЖ", "колледж", "КОЛЛЕДЖ", "учёба", "УЧЁБА", "учеба", "УЧЕБА"],
+        text: "* уРА!! тЕм пОйДёТ в кОлЛеЖ и вЫуЧиТ вСе уЛиЦы!! сМоТрИ кАтАлОг!!"
+      },
+      {
+        keys: ["броня", "БРОНЯ", "хлопья", "ХЛОПЬЯ"],
+        text: "* оОо!! тЫ уЖе зНаЕшЬ пРо вКуСнЯшКи и БРОНЮ теми!!! вОт сПиСоК!!"
+      },
+      {
+        keys: ["боб", "БОБ", "bob", "BOB"],
+        text: "* прив. я боб. адрес записал, но каталог всё равно покажу."
+      }
     ];
 
     let generalIndex = 0;
 
-    document.getElementById("addr-form").addEventListener("submit", function (e) {
-      e.preventDefault();
+    function handleCheck(e) {
+      if (e) e.preventDefault();
       const raw = input.value.trim();
       const low = raw.toLowerCase();
+      const up = raw.toUpperCase();
 
       for (let i = 0; i < secretRules.length; i++) {
         const rule = secretRules[i];
-        if (rule.keys.some(function (k) { return low.includes(k); })) {
+        const matched = rule.keys.some(function (k) {
+          return raw.includes(k) || low.includes(k.toLowerCase()) || up.includes(k.toUpperCase());
+        });
+        if (matched) {
           showReply(rule.text.replace("{q}", raw));
           catalog.style.display = "block";
           return;
         }
       }
 
-      if (!raw || low === "подземелье" || low === "в подземелье" || raw.split(/\s+/).length < 2) {
+      if (
+        !raw ||
+        low === "подземелье" ||
+        up === "ПОДЗЕМЕЛЬЕ" ||
+        low === "в подземелье" ||
+        up === "В ПОДЗЕМЕЛЬЕ" ||
+        raw.split(/\s+/).length < 2
+      ) {
         const template = generalReplies[generalIndex % generalReplies.length];
         generalIndex++;
         showReply(template.replace("{q}", raw || "пусто"));
@@ -182,7 +187,10 @@
 
       showReply("* зАпИсАлИ орИЕнТиР: «" + raw + "»! тЕм уЖе нАдЕлА кЕпКу, вЫбИрАй тОвАрЫ в М:");
       catalog.style.display = "block";
-    });
+    }
+
+    document.getElementById("addr-form").addEventListener("submit", handleCheck);
+    document.getElementById("check-btn").addEventListener("click", handleCheck);
   </script>
 </body>
 </html>
