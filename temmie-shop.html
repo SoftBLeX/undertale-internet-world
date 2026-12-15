@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>TemmieShop Delivery — under://tem.shop</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .shop-wrap {
+      max-width: 680px;
+      margin: 42px auto 30px;
+      padding: 0 16px;
+      text-align: center;
+    }
+    .courier-logo {
+      width: 150px;
+      height: auto;
+      image-rendering: pixelated;
+      display: block;
+      margin: 0 auto 6px;
+    }
+    .room-banner {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      border: 1px solid #d9d9d9;
+      image-rendering: pixelated;
+      margin: 14px auto 0;
+      display: none;
+    }
+    .shop-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40px;
+      font-weight: normal;
+      margin: 0 0 14px;
+    }
+    .catalog-box {
+      margin: 18px auto 0;
+      max-width: 520px;
+      text-align: left;
+      border-top: 1px solid #ebebeb;
+      padding-top: 10px;
+      display: none;
+    }
+    .catalog-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+    .price {
+      color: #009925;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body data-node="under://tem.shop">
+  <div class="topbar">
+    <div class="topbar-links">
+      <a href="index.html">Поиск</a>
+      <a href="temmie-shop.html" class="active">Темми-Шоп</a>
+      <a href="about.html">README.TXT</a>
+    </div>
+    <span>under://tem.shop</span>
+  </div>
+
+  <div class="shop-wrap">
+    <img class="courier-logo" src="images/TemmieDelivery.png" alt="Темми-курьер в оранжевой кепке">
+
+    <h1 class="shop-title">
+      <span class="c-b">T</span><span class="c-r">e</span><span class="c-y">m</span><span class="c-b">m</span><span class="c-g">i</span><span class="c-r">e</span><span class="c-y">S</span><span class="c-g">h</span><span class="c-b">o</span><span class="c-r">p</span><span class="sub">Delivery</span>
+    </h1>
+
+    <form id="addr-form">
+      <div class="search-row">
+        <input id="addr-input" class="search-input" type="text" autocomplete="off" placeholder="Дом или ориентир рядом (одного «Подземелья» мало)">
+      </div>
+      <div class="buttons">
+        <button class="gbtn" type="submit">Проверить адрес доставки</button>
+        <button id="browse-btn" class="gbtn" type="button">Просто полистать каталог</button>
+        <button id="room-btn" class="gbtn" type="button">Заглянуть в лавку</button>
+      </div>
+    </form>
+
+    <p id="shop-reply" class="memory"></p>
+    <p id="memory-line" class="memory"></p>
+
+    <img id="room-img" class="room-banner" src="images/temmie-room.png" alt="Лавка Темми">
+
+    <div id="catalog" class="catalog-box">
+      <div class="catalog-row"><span>Хлопья Темми (обычные)</span><span class="price">3 G</span></div>
+      <div class="catalog-row"><span>Хлопья Темми (дорогие)</span><span class="price">20 G</span></div>
+      <div class="catalog-row"><span>Хлопья Темми (распродажа)</span><span class="price">1 G</span></div>
+      <div class="catalog-row"><span>Фонд колледжа Темми</span><span class="price">1000 G</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <a href="index.html">На главную UnderNet</a>
+      <a href="about.html">О проекте (README.TXT)</a>
+    </div>
+    <p>Неофициальная фанатская AU (автор: SoftBLeX). Терминала нет в оригинальной Undertale; сохранения игры не читаются.</p>
+  </footer>
+
+  <script src="net.js?v=4"></script>
+  <script>
+    const input = document.getElementById("addr-input");
+    const reply = document.getElementById("shop-reply");
+    const catalog = document.getElementById("catalog");
+    const roomImg = document.getElementById("room-img");
+
+    document.getElementById("browse-btn").addEventListener("click", function () {
+      catalog.style.display = "block";
+      reply.textContent = "* окЭй!! лИсТаЙ бЕз дОсТаВкИ, цЕнЫ в G!!";
+    });
+
+    document.getElementById("room-btn").addEventListener("click", function () {
+      const hidden = roomImg.style.display !== "block";
+      roomImg.style.display = hidden ? "block" : "none";
+    });
+
+    document.getElementById("addr-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const raw = input.value.trim();
+      const low = raw.toLowerCase();
+
+      if (!raw || low === "подземелье" || low === "в подземелье" || raw.split(/\s+/).length < 2) {
+        reply.textContent = "* эЭэ «" + (raw || "пусто") + "» эТо сЛиШкОм оБщО!! нАзОвИ дОм илИ орИЕнТиР рЯдОм!!";
+        return;
+      }
+
+      if (low.includes("компьютер") || low.includes("терминал")) {
+        reply.textContent = "* оЙ!! сЛоВо «" + raw + "»?! тЕм уШи зАтЫкАеТ, тАк нЕлЬзЯ!! нО кАтАлОг оТкРоЮ!!";
+        catalog.style.display = "block";
+        return;
+      }
+
+      reply.textContent = "* зАпИсАлИ орИЕнТиР: «" + raw + "»! вЫбИрАй тОвАрЫ в G:";
+      catalog.style.display = "block";
+    });
+  </script>
+</body>
+</html>
