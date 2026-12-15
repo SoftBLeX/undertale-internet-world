@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title>UnderNet — under://hub.root</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body data-node="under://hub.root">
   <div class="topbar">
     <div class="topbar-links">
       <a href="index.html" class="active">Поиск</a>
       <a href="temmie-shop.html">Темми-Шоп</a>
+      <a href="messages.html">Сообщения</a>
       <a href="about.html">README.TXT</a>
     </div>
     <span>under://hub.root</span>
@@ -25,6 +26,7 @@
         <input id="q" class="search-input" type="text" autocomplete="off">
         <div class="side-links">
           <a href="temmie-shop.html">under://tem.shop</a><br>
+          <a href="messages.html">under://mail.box</a><br>
           <a href="about.html">README.TXT</a>
         </div>
       </div>
@@ -43,9 +45,10 @@
   <footer>
     <div>
       <a href="temmie-shop.html">Магазин Темми</a>
+      <a href="messages.html">Сообщения</a>
       <a href="about.html">О проекте (README.TXT)</a>
     </div>
-    <p>Вселенная интернета Undertale (автор: SoftBLeX). Терминала нет в оригинальной Undertale; сохранения игры не читаются.</p>
+    <p>Неофициальная фанатская AU (автор: SoftBLeX). Терминала нет в оригинальной Undertale; сохранения игры не читаются.</p>
   </footer>
 
   <div id="disconnect-screen" class="disconnect">
@@ -56,10 +59,11 @@
     </div>
   </div>
 
-  <script src="net.js?v=6"></script>
+  <script src="net.js?v=9"></script>
   <script>
     const nodes = [
       { title: "under://tem.shop — Магазин Темми", url: "temmie-shop.html", keys: "темми магазин доставка хлопья shop" },
+      { title: "under://mail.box — Сообщения персонажам", url: "messages.html", keys: "сообщения чат почта папирус альфис андайн напстаблук mail" },
       { title: "under://hub.root/README.TXT — Справка и дисклеймер", url: "about.html", keys: "readme справка о проекте softblex au терминал" }
     ];
 
@@ -74,7 +78,7 @@
       box.style.display = "block";
       box.innerHTML = found.length
         ? found.map(function (n) { return '<p><a href="' + n.url + '">' + n.title + '</a></p>'; }).join("")
-        : "<p>Ничего не найдено. Попробуй: темми, магазин, readme.</p>";
+        : "<p>Ничего не найдено. Попробуй: темми, сообщения, readme.</p>";
     });
   </script>
 </body>
